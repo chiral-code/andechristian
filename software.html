@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software, Ande Christian</title>
+  <meta name="description" content="DLS Fibril Sizer and Tandem, two tools Ande Christian is building, with clear notes on what has been checked so far.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Software, Ande Christian">
+  <meta property="og:description" content="DLS Fibril Sizer and Tandem, two tools Ande Christian is building, with clear notes on what has been checked so far.">
+  <meta property="og:url" content="https://chiral-code.github.io/andechristian/software.html">
+  <meta property="og:image" content="https://chiral-code.github.io/andechristian/assets/link-preview.png">
+  <meta property="og:image:alt" content="Ande Christian. Science and software, grounded in observation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Ande Christian <span class="wide">Phoenix Metro, AZ · Lab Tech, Research Tech &amp; QC</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="research.html">Research</a>
+        <a href="software.html" aria-current="page">Software</a>
+        <a href="design.html">Design</a>
+        <a href="contact.html">Contact</a>
+        <span class="pill wide">Available for Lab / QC Roles</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <p class="eyebrow">Portfolio / Software</p>
+      <h1>Software &amp; Practical Tools</h1>
+      <p class="lead">Prototypes built around real measurement constraints, with clear boundaries on what is validated.</p>
+    </section>
+
+    <section class="grid-2" aria-label="Software">
+      <article class="card" id="fibril-sizer">
+        <p class="eyebrow">Python · Prototype</p>
+        <h2>DLS Fibril Sizer</h2>
+        <p>Light scattering instruments assume spherical particles; a 3 &micro;m fibril can read like a 500 nm ball. This Python app models rods instead and flags data that cannot be trusted.</p>
+        <div class="tags"><span class="tag">Simulated Data Only</span><span class="tag">Needs AFM/TEM Check</span></div>
+        <a href="https://github.com/chiral-code/research-assistant-dls">View code on GitHub &rarr;</a>
+      </article>
+
+      <article class="card" id="tandem">
+        <p class="eyebrow">Android · In Development</p>
+        <h2>Tandem</h2>
+        <p>Pairs gentle movement with memory cues for people rebuilding moving-and-thinking skills and the clinicians who work with them.</p>
+        <ul class="clean-list">
+          <li>Every move has a seated version; nothing flashes.</li>
+          <li>Offline-first: nothing leaves the phone.</li>
+          <li>Not on Google Play yet, and not medical advice.</li>
+        </ul>
+        <div class="tags wide"><span class="tag">Local-Only</span><span class="tag">No Flashing</span><span class="tag">Not Medical Advice</span></div>
+        <a href="https://chiral-code.github.io/tandem-app/">Try a cue on the Tandem site &rarr;</a>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Validation Plan</p>
+        <h2>Next Checks for DLS Fibril Sizer</h2>
+        <ul class="clean-list">
+          <li>Compare rod-fit outputs against paired AFM/TEM contour lengths.</li>
+          <li>Document polydispersity and noise regimes where inversion fails.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Architecture Notes</p>
+        <h2>Local-First Constraints</h2>
+        <p>Tandem keeps everything on the phone, and DLS Fibril Sizer runs on your own computer. Neither one needs a cloud account.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Ande Christian &middot; Phoenix Metro, AZ</span>
+      <span><a href="contact.html">Contact</a> &middot; <a href="https://www.linkedin.com/in/andechristian/">LinkedIn</a> &middot; <a href="https://github.com/chiral-code">GitHub</a> &middot; <a href="https://vimeo.com/andechristian">Vimeo</a></span>
+    </div>
+  </footer>
+</body>
+</html>
