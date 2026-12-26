@@ -1,0 +1,181 @@
+/* Airier look: more white space, larger light headings, slim menu bar. Loads after styles.css. */
+
+html { scroll-padding-top: 118px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+h1, h2, h3 { font-weight: 500; }
+.nav-name, .menu-plain a { letter-spacing: 0.05em; }
+h2, .research h2 { font-size: clamp(26.6px, 3.5vw, 44.8px); line-height: 1.08; letter-spacing: 0.025em; }
+.wrap, .research .wrap { max-width: 1280px; padding: clamp(128px, 18vw, 256px) clamp(24px, 4vw, 48px); }
+
+/* Menu bar, with a full-screen accordion menu */
+.bar { background: #ffffff; color: var(--ink); }
+.has-menu .bar { position: sticky; top: 0; z-index: 4; }
+.bar-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 48px);
+}
+.bar a, .bar button {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.bar a:hover, .bar button:hover { color: var(--link); }
+.bar button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--plum); }
+.bar .nav-name { padding: 12px 0; font: 700 14px/1.4 var(--heading-font); }
+.bar a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.bar nav { width: 100%; }
+
+/* Two lines that turn into an X */
+.menu-button { display: none; margin-right: -12px; padding: 12px; }
+.has-menu .menu-button { display: flex; }
+.menu-button::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 8px / 24px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 16px / 24px 1.5px no-repeat;
+}
+.menu-button[aria-expanded="true"]::after {
+  background:
+    linear-gradient(currentColor, currentColor) center / 28px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 28px no-repeat;
+  transform: rotate(45deg);
+}
+
+.has-menu .bar nav {
+  position: fixed;
+  inset: 54px 0 0;
+  display: none;
+  overflow-y: auto;
+  background: #ffffff;
+}
+.has-menu .menu-button[aria-expanded="true"] + nav { display: block; }
+.has-menu:has(.menu-button[aria-expanded="true"]) { overflow: hidden; }
+.menu-inner {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 72px) clamp(24px, 4vw, 48px) 72px;
+}
+.menu-group { border-bottom: 1px solid var(--ink); }
+.menu-group button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 24px 0;
+  font: 500 clamp(23.8px, 2.8vw, 33.6px)/1.2 var(--heading-font);
+  letter-spacing: 0.03em;
+  text-align: left;
+}
+/* A plus that turns into a minus */
+.menu-group button::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 24px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 24px no-repeat;
+}
+.menu-group button[aria-expanded="true"]::after { background: linear-gradient(currentColor, currentColor) center / 24px 1.5px no-repeat; }
+.menu-list { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0 0 32px; }
+.has-menu [aria-expanded="false"] + .menu-list { display: none; }
+.menu-list a { padding: 8px 0; font-size: 14px; }
+.menu-plain { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 48px; }
+.menu-plain a { padding: 8px 0; font: 500 15.4px/1.4 var(--heading-font); }
+
+/* Home */
+/* The headline has the first screen to itself, over a lab photo tinted plum */
+.opening {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 54px);
+  padding: 96px 0;
+  overflow: hidden;
+}
+.opening picture { position: absolute; inset: 0; background: #7d5684; mask: linear-gradient(to top, transparent, #000 180px); }
+.opening img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.opening h1 {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 48px);
+  font-size: clamp(32.2px, 5.88vw, 78.4px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+
+/* A statement card, then one sentence with a quiet link */
+.statement { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px); }
+.statement.wrap { padding-top: clamp(24px, 4vw, 48px); }
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: min(92vw, 520px);
+  padding: clamp(28px, 4vw, 56px);
+  background: var(--plum);
+  color: #ffffff;
+}
+.card h2 { max-width: 15em; }
+.card-button, .card-button:hover { color: #23162a; }
+.card-button { background: var(--sky); }
+.card-button:hover { background: #ffffff; }
+.mission { max-width: 36em; font: 500 clamp(18.2px, 2.1vw, 25.2px)/1.35 var(--heading-font); letter-spacing: 0.03em; }
+.mission-link { display: inline-block; margin-top: 14px; padding: 6px 0; font: 600 12.6px/1.6 var(--body-font); letter-spacing: 0; color: var(--link); }
+
+/* Software: a heading, and a row for each app that opens */
+.portfolio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px clamp(48px, 7vw, 104px); }
+.project details { border-bottom: 1px solid #a48fab; }
+.project summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; cursor: pointer; list-style: none; }
+.project summary::-webkit-details-marker { display: none; }
+.project summary h3 { font-size: clamp(21px, 2.4vw, 30.8px); letter-spacing: 0.03em; }
+.project summary::after {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 24px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 24px no-repeat;
+}
+.project details[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 24px 1.5px no-repeat; }
+@media (min-width: 801px) { .project:first-child summary { padding-top: 8px; } }
+.project summary:hover { color: var(--sky); }
+.project summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.project-about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 34em; padding: 4px 0 36px; color: var(--on-plum); line-height: 1.75; }
+.project-about a { padding: 6px 0; color: var(--sky); font-weight: 600; }
+.project-about a:hover { color: #ffffff; }
+@media (max-width: 800px) { .portfolio { grid-template-columns: minmax(0, 1fr); } }
+
+.contact { gap: 52px; }
+.contact p { max-width: 34em; line-height: 1.75; }
+
+/* Research */
+.research .research-hero { gap: 48px; padding-top: clamp(96px, 13vw, 184px); padding-bottom: clamp(96px, 13vw, 184px); }
+.research-hero h1 { font-size: clamp(28px, 4.48vw, 58.8px); line-height: 1.05; letter-spacing: 0.015em; }
+.methods, .talks { gap: 88px; }
+.methods dl { gap: 0 112px; }
+.methods dl div, .talks li { padding: 40px 0; }
+.further { gap: 128px 128px; }
+.further > div { gap: 52px; }
+.research footer .nav { padding-top: 72px; padding-bottom: 72px; }
