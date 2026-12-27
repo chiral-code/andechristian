@@ -158,6 +158,25 @@ h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.
 .clean-list li + li { margin-top: 6px; }
 .after-list { display: inline-block; margin-top: 14px; }
 
+/* CV */
+.cv { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.cv .card h2 { font-size: 1.3rem; margin: 0 0 14px; }
+.cv .card h3 { font-size: 1rem; line-height: 1.35; margin: 0 0 4px; }
+.cv .card:last-child { margin-bottom: 0; }
+.cv-side .card p { font-size: 0.94rem; margin-bottom: 16px; }
+.cv-side .card p:last-child { margin-bottom: 0; }
+.cv .tags { margin: 0; }
+.portrait { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 20px; }
+.job + .job { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
+.job .when { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.job p { margin-bottom: 8px; }
+
+@media print {
+  .site-header, .actions, .portrait, .skip-link { display: none; }
+  .card { break-inside: auto; border: 0; padding: 0; }
+  .job { break-inside: avoid; }
+}
+
 /* Contact */
 .meta-list { list-style: none; padding: 0; margin: 0; }
 .meta-list li {
@@ -194,7 +213,7 @@ h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.
   .site-header { position: sticky; backdrop-filter: blur(12px); }
   .nav-inner { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0 0; min-height: 0; }
   .brand { font-size: 1.05rem; }
-  .nav-links { justify-content: space-between; flex-wrap: nowrap; gap: 8px; }
+  .nav-links { justify-content: space-between; flex-wrap: nowrap; gap: 4px; }
   .nav-links a { font-size: 0.95rem; padding: 10px 2px 9px; white-space: nowrap; }
 
   main { padding: 24px 0 48px; }
@@ -227,6 +246,11 @@ h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.
   /* On the home page the whole card is the link, and it responds to a tap */
   .tap .card > a:last-child::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
   .tap .card:active { border-color: var(--accent); box-shadow: 0 6px 18px rgba(23, 33, 38, 0.14); }
+
+  .cv, .cv-side, .cv-main { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .cv .card { margin-bottom: 0; }
+  .cv .card h2 { font-size: 1.35rem; margin-bottom: 12px; }
+  .portrait { max-width: 200px; margin-bottom: 0; }
 
   .meta-list li { flex-direction: column; gap: 2px; padding: 10px 0; font-size: 1rem; }
   .meta-list li > span:first-child { font-size: 0.82rem; color: var(--muted); }
